@@ -1,0 +1,101 @@
+Bài 4: Xây Dựng Yêu Cầu Phi Chức Năng (NFR)
+Phần 1. Prompt thiết kế cho Antigravity
+# Vai trò (Role)
+Act as a Senior Software Architect, System Analyst và Performance Engineer có kinh nghiệm thiết kế hệ thống Spring Boot, MySQL và JWT Authentication. Hãy xây dựng tài liệu Software Requirements Specification (SRS) theo chuẩn IEEE 830.
+
+# Mục tiêu (Goal)
+Hãy tạo phần Non-Functional Requirements (NFR) cho hệ thống Guai-api của dự án Shop AI. Tài liệu phải đưa ra các chỉ tiêu kỹ thuật rõ ràng, có thể sử dụng làm tiêu chuẩn để đội phát triển, kiểm thử và vận hành đánh giá chất lượng hệ thống.
+
+# Ngữ cảnh (Context)
+Guai-api là hệ thống Backend của một website thương mại điện tử.
+
+Công nghệ sử dụng:
+- Java 17
+- Spring Boot 3
+- Spring Security
+- JWT Authentication
+- RBAC
+- MySQL
+- RESTful API
+- Maven
+
+Hệ thống phục vụ:
+- Customer
+- Staff
+- Admin
+
+Khách hàng yêu cầu hệ thống có khả năng chịu tải cao trong các đợt khuyến mãi và Flash Sale.
+
+# Ràng buộc (Constraints)
+
+Hãy xây dựng đầy đủ các Non-Functional Requirements và đặc biệt phân tích chi tiết ba nội dung sau:
+
+1. Response Time
+- Đề xuất thời gian phản hồi tối đa cho:
+  - GET /api/products
+  - GET /api/products/{id}
+  - API tìm kiếm sản phẩm
+- Đưa ra chỉ tiêu Response Time ở điều kiện tải thông thường và tải cao.
+
+2. Database Performance (MySQL)
+- Phân tích các truy vấn có nguy cơ chậm.
+- Đề xuất chiến lược Indexing.
+- Chỉ rõ các cột nên tạo Index.
+- Đề xuất Composite Index nếu phù hợp.
+- Đưa ra mục tiêu thời gian truy vấn.
+
+3. JWT Authentication & Security
+- Đề xuất thời gian xác thực JWT tối đa.
+- Đề xuất thời gian cấp phát JWT.
+- Mô tả yêu cầu bảo mật:
+  - HTTPS
+  - Token Expiration
+  - Refresh Token
+  - Signature Validation
+  - Chống Token Replay
+  - RBAC Authorization
+
+Ngoài ra bổ sung các NFR về:
+- Availability
+- Scalability
+- Reliability
+- Logging
+- Monitoring
+- Maintainability
+- Security
+- Backup & Recovery
+
+# Định dạng đầu ra (Output Format)
+
+Xuất kết quả bằng Markdown Table.
+
+Mỗi NFR gồm các cột:
+
+- NFR ID
+- Category
+- Requirement
+- Technical Metric / Target
+- Priority
+
+Các chỉ tiêu kỹ thuật phải định lượng được (ví dụ: ms, %, TPS, thời gian, tỷ lệ...).
+Phần 2. Bảng NFR do AI sinh ra
+| NFR ID | Category | Requirement | Technical Metric / Target | Priority |
+|--------|----------|-------------|---------------------------|----------|
+| NFR-01 | Response Time | API lấy danh sách sản phẩm (GET /api/products) phải phản hồi nhanh trong điều kiện bình thường. | ≤ 500 ms (95% request) | High |
+| NFR-02 | Response Time | API lấy chi tiết sản phẩm (GET /api/products/{id}) phải phản hồi nhanh. | ≤ 300 ms (95% request) | High |
+| NFR-03 | Response Time | API tìm kiếm sản phẩm phải duy trì hiệu năng khi tải cao. | ≤ 800 ms khi tải cao; ≤ 500 ms khi tải bình thường | High |
+| NFR-04 | Database Performance | Tạo Index cho các cột thường xuyên truy vấn như `product_id`, `category_id`, `brand_id`, `status`. | Thời gian truy vấn ≤ 100 ms | High |
+| NFR-05 | Database Performance | Sử dụng Composite Index cho các truy vấn lọc và sắp xếp, ví dụ (`category_id`, `status`) hoặc (`category_id`, `price`). | Giảm Full Table Scan, tối ưu truy vấn | High |
+| NFR-06 | Database Performance | Thường xuyên phân tích kế hoạch thực thi truy vấn (EXPLAIN) và tối ưu SQL. | Không có truy vấn chậm > 500 ms trong điều kiện bình thường | Medium |
+| NFR-07 | JWT Security | Thời gian xác thực JWT cho mỗi request phải nhỏ. | ≤ 50 ms | High |
+| NFR-08 | JWT Security | Thời gian cấp phát JWT sau khi đăng nhập thành công. | ≤ 100 ms | High |
+| NFR-09 | JWT Security | JWT chỉ được truyền qua HTTPS và phải kiểm tra chữ ký (Signature Validation). | 100% request xác thực qua HTTPS | High |
+| NFR-10 | JWT Security | Access Token phải có thời gian hết hạn và hỗ trợ Refresh Token theo chính sách hệ thống. | Access Token: 15–30 phút; Refresh Token: 7–30 ngày | High |
+| NFR-11 | JWT Security | Hệ thống phải ngăn chặn Token Replay và từ chối Token hết hạn hoặc bị sửa đổi. | 100% token không hợp lệ bị từ chối | High |
+| NFR-12 | Availability | Hệ thống phải đảm bảo khả năng hoạt động liên tục. | Uptime ≥ 99.9% | High |
+| NFR-13 | Scalability | Hệ thống có khả năng mở rộng để phục vụ các đợt Flash Sale. | Hỗ trợ mở rộng ngang (Horizontal Scaling), ≥ 1.000 request/giây | High |
+| NFR-14 | Reliability | Hệ thống phải xử lý lỗi và đảm bảo tính toàn vẹn dữ liệu. | Tỷ lệ lỗi < 0.1% request | High |
+| NFR-15 | Logging & Monitoring | Ghi log đầy đủ và giám sát các sự kiện quan trọng của hệ thống. | 100% lỗi và sự kiện bảo mật được ghi log; hỗ trợ giám sát theo thời gian thực | Medium |
+| NFR-16 | Backup & Recovery | Thực hiện sao lưu và phục hồi dữ liệu định kỳ. | Backup hằng ngày; RPO ≤ 24 giờ; RTO ≤ 2 giờ | Medium |
+| NFR-17 | Maintainability | Mã nguồn phải tuân thủ Clean Code, SOLID và có tài liệu API. | 100% API có tài liệu và mã nguồn dễ bảo trì | Medium |
+Đánh giá
